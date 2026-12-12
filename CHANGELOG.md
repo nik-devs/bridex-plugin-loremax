@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.1 — 2026-12-12
+
+- The routing guide knows GPT Image 2.6 and Nano Banana 3 (checked against the live catalog,
+  2026-12-12). GPT Image 2.6 (`t2i_gpt_image_2.6`, `i2i_gpt_image_2.6`) is first for key art,
+  assets with a transparent background and variations, with its knobs: flare/sunburst,
+  quality up to max, complexity, transparent background, sides 816–2880 px. 2.5 stays in the
+  list as the fallback and for a side longer than 2880 px.
+- Nano Banana 3: `i2i_nanobanana_3` is first for «edit one thing, keep the rest» — it changes
+  only what is asked, leaves the other pixels as they were and does not degrade the picture
+  edit after edit; `t2i_nanobanana_3` joins the text-in-image route. Both go up to 8K and take
+  a transparent background.
+
 ## 0.5.0 — 2026-10-26
 
 - LoreMax's address is no longer a credential: `LOREMAX_BASE_URL` left `requires_env` and

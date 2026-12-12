@@ -32,13 +32,18 @@ export const GUIDE = {
   ],
   workflows: {
     // --- image: generation ---
-    "t2i_gpt_image_2.5": {
+    "t2i_gpt_image_2.6": {
       use_for: "strongest all-round image: key art, game assets, base cards, text in image",
-      knobs: "model Flare (fast) or Sunburst (finest detail, slower); quality low…max (max for finals and base cards); background transparent for assets; image_size up to 3840",
+      knobs: "model flare (fast) or sunburst (finest detail, slower); quality low…max (max for finals and base cards); complexity low/medium/high (high for dense layouts and many objects); background transparent for assets; width and height 816–2880",
       caveats: "Sunburst at max quality is slow: settle the prompt on Flare first. No seed: keep a good file instead of trying to repeat it.",
     },
+    "t2i_gpt_image_2.5": {
+      use_for: "previous GPT Image: when 2.6 is unavailable, or a side over 2880 px",
+      knobs: "model Flare or Sunburst; quality low…max; background transparent; image_size up to 3840",
+      caveats: "Sunburst at max quality is slow: settle the prompt on Flare first.",
+    },
     "t2i_gpt_image_15": {
-      use_for: "transparent-background assets when GPT Image 2.5 is unavailable",
+      use_for: "transparent-background assets when GPT Image 2.6 and 2.5 are unavailable",
       knobs: "background transparent; quality; image_size 1024 or 1536 only",
       caveats: "older model, at most 1536 px",
     },
@@ -46,6 +51,11 @@ export const GUIDE = {
       use_for: "detailed illustration and concept art in any style, up to 4K",
       knobs: "resolution 1K/2K/4K (default 4K); aspect_ratio 21:9…9:16",
       caveats: "no transparent background",
+    },
+    "t2i_nanobanana_3": {
+      use_for: "finished posters, infographics, packaging, UI mockups: exact text in any language, up to 8K",
+      knobs: "resolution 1K/2K/4K/8K (default 2K); aspect_ratio 8:1…1:8; background transparent for stickers, logos, cut-outs; thinking_level minimal/medium/high",
+      caveats: "holds exact HEX colors and named fonts; photoreal down to skin and material detail",
     },
     "t2i_flux_3_image": {
       use_for: "sharp 2K/4K images with precise layout and lettering",
@@ -88,8 +98,18 @@ export const GUIDE = {
       caveats: "lowest-quality tier: only when someone asked for it; no transparent background",
     },
     // --- image: editing and processing ---
+    "i2i_nanobanana_3": {
+      use_for: "edit a finished image: changes only what is asked, the rest stays pixel for pixel, no quality loss edit after edit",
+      knobs: "resolution 1K/2K/4K/8K (default 2K); aspect_ratio auto or a fixed one; background transparent; thinking_level minimal/medium/high",
+      caveats: "masks; on-image text replaced or translated in its own font; light, angle or style; cut-outs onto transparent; up to 14 references, 4 characters kept consistent. Edit after edit of one picture belongs here: a regeneration redraws everything",
+    },
+    "i2i_gpt_image_2.6": {
+      use_for: "edit or vary an image by instruction and references, markup for where",
+      knobs: "model flare or sunburst; quality low…max; complexity low/medium/high; background transparent; width and height 816–2880",
+      caveats: "say what must not change; vary the same base card each time, not the previous variation",
+    },
     "i2i_gpt_image_2.5": {
-      use_for: "edit or vary an image by instruction, the rest stays intact",
+      use_for: "edit or vary an image by instruction, the rest stays intact — the previous GPT Image, when 2.6 is unavailable",
       knobs: "model Flare or Sunburst; quality; background transparent; image_size",
       caveats: "say what must not change; vary the same base card each time, not the previous variation",
       // Mirrors the supplied workflow 337 UI payload. Displayed only in REST
@@ -337,15 +357,15 @@ export const GUIDE = {
     },
   },
   routes: [
-    { task: "image: key art, illustration, ad creative", pick: ["t2i_gpt_image_2.5", "Text2Image_NanoBanana_2"] },
-    { task: "image: text inside the picture (poster, packaging, UI)", pick: ["t2i_gpt_image_2.5", "Text2Image_SeeDream_5_pro"] },
-    { task: "image: game asset or icon, transparent background", pick: ["t2i_gpt_image_2.5", "Rembg_bria"] },
-    { task: "image: variations of a character or product", pick: ["i2i_gpt_image_2.5", "Image2Image_NanoBanana_Edit_v2"] },
+    { task: "image: key art, illustration, ad creative", pick: ["t2i_gpt_image_2.6", "Text2Image_NanoBanana_2"] },
+    { task: "image: text inside the picture (poster, packaging, UI)", pick: ["t2i_gpt_image_2.6", "t2i_nanobanana_3"] },
+    { task: "image: game asset or icon, transparent background", pick: ["t2i_gpt_image_2.6", "Rembg_bria"] },
+    { task: "image: variations of a character or product", pick: ["i2i_gpt_image_2.6", "i2i_nanobanana_3"] },
     { task: "image: the same subject from another angle", pick: ["i2i_qwen-image-edit-2511-multiple-angles"] },
     { task: "image: photoreal product or lifestyle shot", pick: ["t2i_flux_2_max", "i2i_qwen-image-edit-fusion"] },
     { task: "image: casual mobile-game art, 3D mascots", pick: ["Text2Image_Loremax_Casual_Art"] },
     { task: "image: logo or icon as SVG", pick: ["i2i_vectorize", "Text2Image_Vector_Graphics"] },
-    { task: "image: edit one thing, keep the rest", pick: ["i2i_gpt_image_2.5", "Image2Image_SeeDream_5_pro_edit"] },
+    { task: "image: edit one thing, keep the rest", pick: ["i2i_nanobanana_3", "i2i_gpt_image_2.6"] },
     { task: "image: remove background, split into layers", pick: ["Rembg_bria", "Image2Image_SeeDream_5_layerize"] },
     { task: "image: upscale", pick: ["Image2Image_topaz_upscale_wonder_35", "Image2Image_topaz_upscale_transparent"] },
     { task: "video: from an image or first frame, one take", pick: ["i2v_seedance_25", "i2v_wan_27", "i2v_kling_v3"] },
