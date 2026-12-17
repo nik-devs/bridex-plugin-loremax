@@ -61,8 +61,13 @@ export const GUIDE = {
       use_for: "sharp 2K/4K images with precise layout and lettering",
       knobs: "resolution 1k/2k/4k; aspect_ratio 21:9…9:16; safety_tolerance",
     },
+    "Text2Image_SeeDream_5.5": {
+      use_for: "posters and ad layouts with dense, multilingual typography; photoreal stills",
+      knobs: "image_size_width and image_size_height up to 2048",
+      caveats: "at most 2K; no seed — keep a good frame's file",
+    },
     "Text2Image_SeeDream_5_pro": {
-      use_for: "posters and ad layouts with dense, multilingual typography",
+      use_for: "the previous Seedream (5.0 Pro): only when someone names it — Seedream 5.5 is better at all it did",
       knobs: "image_size 1024–2048",
       caveats: "at most 2K",
     },
@@ -134,8 +139,13 @@ export const GUIDE = {
       use_for: "merge references, swap objects, rewrite text; faces kept",
       knobs: "model; image_size",
     },
+    "Image2Image_SeeDream_5.5": {
+      use_for: "change one region (product, label, logo), keep the rest; combine up to 10 references into one picture",
+      knobs: "image_size_width and image_size_height up to 2048; image_urls — up to 10 references, each with one role named in the prompt by its place",
+      caveats: "no seed; one reference and «change only…» can come back nearly unchanged — say what changes in plain words",
+    },
     "Image2Image_SeeDream_5_pro_edit": {
-      use_for: "change one region (product, label, logo), keep the rest",
+      use_for: "the previous Seedream edit (5.0 Pro): only when someone names it — Image2Image Seedream 5.5 is better",
       knobs: "image_size; up to 10 references",
     },
     "i2i_qwen-image-edit-2511-multiple-angles": {

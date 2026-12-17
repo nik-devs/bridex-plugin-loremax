@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2 — 2026-12-17
+
+- Seedream 5.5 replaces Seedream 5.0 Pro in the routing guide: `Text2Image_SeeDream_5.5` takes
+  over posters and ad layouts with dense multilingual typography, `Image2Image_SeeDream_5.5`
+  region edits and combining up to 10 references (sides up to 2048 px, no seed). The 5.0 Pro
+  workflows stay listed as the previous Seedream — only when someone names them.
+
 ## 0.5.1 — 2026-12-12
 
 - The routing guide knows GPT Image 2.6 and Nano Banana 3 (checked against the live catalog,
