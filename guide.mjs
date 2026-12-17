@@ -140,9 +140,9 @@ export const GUIDE = {
       knobs: "model; image_size",
     },
     "Image2Image_SeeDream_5.5": {
-      use_for: "change one region (product, label, logo), keep the rest; combine up to 10 references into one picture",
+      use_for: "edit a finished image — the quality holds edit after edit; change one region (product, label, logo), keep the rest; combine up to 10 references into one picture; the most permissive on content",
       knobs: "image_size_width and image_size_height up to 2048; image_urls — up to 10 references, each with one role named in the prompt by its place",
-      caveats: "no seed; one reference and «change only…» can come back nearly unchanged — say what changes in plain words",
+      caveats: "weak at fixing anatomy and hands — take those to i2i_nanobanana_3 or i2i_gpt_image_2.6; no seed; one reference and «change only…» can come back nearly unchanged — say what changes in plain words",
     },
     "Image2Image_SeeDream_5_pro_edit": {
       use_for: "the previous Seedream edit (5.0 Pro): only when someone names it — Image2Image Seedream 5.5 is better",

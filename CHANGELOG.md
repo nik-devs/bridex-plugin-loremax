@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.3 — 2026-12-17
+
+- `Image2Image_SeeDream_5.5` in the guide: the quality holds over a chain of edits and it is the
+  most permissive on content; it is weak at fixing anatomy and hands — those go to Nano Banana 3
+  or GPT Image 2.6.
+
 ## 0.5.2 — 2026-12-17
 
 - Seedream 5.5 replaces Seedream 5.0 Pro in the routing guide: `Text2Image_SeeDream_5.5` takes
